@@ -111,7 +111,11 @@ ItemModel::ItemMapper::ItemMapper(ItemModel *parent) : QObject(parent)
 
 void ItemModel::ItemMapper::itemAdded(Item *item)
 {
-	Q_UNUSED(item)
+	const quint64 identifier(m_identifiers.isEmpty() ? 1 : (m_identifiers.lastKey() + 1));
+
+	m_identifiers[identifier] = item;
+
+	item->setData(identifier, IdentifierRole);
 }
 
 void ItemModel::ItemMapper::itemTrashed(Item *item)
@@ -131,6 +135,11 @@ void ItemModel::ItemMapper::itemRemoved(Item *item)
 
 ItemModel::Item* ItemModel::ItemMapper::getItem(quint64 identifier) const
 {
+	if (m_identifiers.contains(identifier))
+	{
+		return m_identifiers[identifier];
+	}
+
 	return nullptr;
 }
 

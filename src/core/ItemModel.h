@@ -78,6 +78,9 @@ public:
 		void itemRemoved(Item *item);
 
 		friend class ItemModel;
+
+	private:
+		QMap<quint64, Item*> m_identifiers;
 	};
 
 	explicit ItemModel(QObject *parent = nullptr);
