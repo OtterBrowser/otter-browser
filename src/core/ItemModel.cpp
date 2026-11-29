@@ -130,7 +130,12 @@ void ItemModel::ItemMapper::itemRestored(Item *item)
 
 void ItemModel::ItemMapper::itemRemoved(Item *item)
 {
-	Q_UNUSED(item)
+	const quint64 identifier(item->data(IdentifierRole).toULongLong());
+
+	if (identifier > 0 && m_identifiers.contains(identifier))
+	{
+		m_identifiers.remove(identifier);
+	}
 }
 
 ItemModel::Item* ItemModel::ItemMapper::getItem(quint64 identifier) const
