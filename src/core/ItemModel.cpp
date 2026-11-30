@@ -149,6 +149,7 @@ ItemModel::Item* ItemModel::ItemMapper::getItem(quint64 identifier) const
 }
 
 ItemModel::ItemModel(QObject *parent) : QStandardItemModel(parent),
+	m_mapper(nullptr),
 	m_isExclusive(false),
 	m_isIgnoringCheckStateReset(true)
 {
@@ -228,9 +229,19 @@ void ItemModel::insertRow(const QList<QStandardItem*> &items, QStandardItem *par
 	}
 }
 
+void ItemModel::setMapper(ItemMapper *mapper)
+{
+	m_mapper = mapper;
+}
+
 void ItemModel::setExclusive(bool isExclusive)
 {
 	m_isExclusive = isExclusive;
+}
+
+ItemModel::ItemMapper* ItemModel::getMapper() const
+{
+	return m_mapper;
 }
 
 QMimeData* ItemModel::mimeData(const QModelIndexList &indexes) const
@@ -325,6 +336,11 @@ QVariantList ItemModel::getAllData(int role, int column, const QModelIndex &pare
 	}
 
 	return data;
+}
+
+bool ItemModel::hasMapper() const
+{
+	return (m_mapper != nullptr);
 }
 
 bool ItemModel::dropMimeData(const QMimeData *data, Qt::DropAction action, int row, int column, const QModelIndex &parent)

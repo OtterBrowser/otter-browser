@@ -101,8 +101,12 @@ public:
 protected:
 	void setupItem(QStandardItem *item, ItemType type);
 	void resetCheckState(const QModelIndex &parent);
+	void setMapper(ItemMapper *mapper);
+	ItemMapper* getMapper() const;
+	bool hasMapper() const;
 
 private:
+	ItemMapper *m_mapper;
 	bool m_isExclusive;
 	bool m_isIgnoringCheckStateReset;
 };
