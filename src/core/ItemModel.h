@@ -70,6 +70,7 @@ public:
 		explicit ItemMapper(ItemModel *parent);
 
 		Item* getItem(quint64 identifier) const;
+		QVector<Item*> getItems(const QUrl &url) const;
 
 	protected:
 		void itemAdded(Item *item);

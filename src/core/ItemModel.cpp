@@ -148,6 +148,13 @@ ItemModel::Item* ItemModel::ItemMapper::getItem(quint64 identifier) const
 	return nullptr;
 }
 
+QVector<ItemModel::Item *> ItemModel::ItemMapper::getItems(const QUrl &url) const
+{
+	Q_UNUSED(url)
+
+	return {};
+}
+
 ItemModel::ItemModel(QObject *parent) : QStandardItemModel(parent),
 	m_mapper(nullptr),
 	m_isExclusive(false),
