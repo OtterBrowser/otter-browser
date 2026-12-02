@@ -116,6 +116,8 @@ void ItemModel::ItemMapper::itemAdded(Item *item)
 	m_identifiers[identifier] = item;
 
 	item->setData(identifier, IdentifierRole);
+
+	addItemUrl(item);
 }
 
 void ItemModel::ItemMapper::itemTrashed(Item *item)
@@ -136,6 +138,18 @@ void ItemModel::ItemMapper::itemRemoved(Item *item)
 	{
 		m_identifiers.remove(identifier);
 	}
+
+	removeItemUrl(item);
+}
+
+void ItemModel::ItemMapper::addItemUrl(Item *item)
+{
+	Q_UNUSED(item)
+}
+
+void ItemModel::ItemMapper::removeItemUrl(Item *item)
+{
+	Q_UNUSED(item)
 }
 
 ItemModel::Item* ItemModel::ItemMapper::getItem(quint64 identifier) const

@@ -77,6 +77,8 @@ public:
 		void itemTrashed(Item *item);
 		void itemRestored(Item *item);
 		void itemRemoved(Item *item);
+		void addItemUrl(Item *item);
+		void removeItemUrl(Item *item);
 
 		friend class ItemModel;
 
