@@ -18,6 +18,7 @@
 **************************************************************************/
 
 #include "ItemModel.h"
+#include "Utils.h"
 
 #include <QtCore/QMimeData>
 
@@ -66,6 +67,11 @@ void ItemModel::Item::setup(ItemModel::ItemType type)
 		default:
 			break;
 	}
+}
+
+ItemModel::Item* ItemModel::Item::getChild(int index) const
+{
+	return static_cast<Item*>(child(index, 0));
 }
 
 bool ItemModel::Item::isFolder() const
@@ -144,7 +150,39 @@ void ItemModel::ItemMapper::itemRemoved(Item *item)
 
 void ItemModel::ItemMapper::addItemUrl(Item *item)
 {
-	Q_UNUSED(item)
+	if (!item)
+	{
+		return;
+	}
+
+	switch (item->data(TypeRole).toInt())
+	{
+		case EntryType:
+			{
+				const QUrl url(Utils::normalizeUrl(item->data(UrlRole).toUrl()));
+
+				if (!url.isEmpty())
+				{
+					if (!m_urls.contains(url))
+					{
+						m_urls[url] = {};
+					}
+
+					m_urls[url].append(item);
+				}
+			}
+
+			break;
+		case FolderType:
+			for (int i = 0; i < item->rowCount(); ++i)
+			{
+				addItemUrl(item->getChild(i));
+			}
+
+			break;
+		default:
+			break;
+	}
 }
 
 void ItemModel::ItemMapper::removeItemUrl(Item *item)

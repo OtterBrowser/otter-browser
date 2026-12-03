@@ -57,6 +57,7 @@ public:
 		explicit Item(const QString &title, ItemModel::ItemType type = EntryType);
 		explicit Item(const QIcon &icon, const QString &title, ItemModel::ItemType type = EntryType);
 
+		Item* getChild(int index) const;
 		bool isFolder() const;
 		bool isAncestorOf(QStandardItem *child) const;
 
@@ -83,6 +84,7 @@ public:
 		friend class ItemModel;
 
 	private:
+		QHash<QUrl, QVector<Item*> > m_urls;
 		QMap<quint64, Item*> m_identifiers;
 	};
 
