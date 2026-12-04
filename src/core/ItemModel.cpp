@@ -187,7 +187,39 @@ void ItemModel::ItemMapper::addItemUrl(Item *item)
 
 void ItemModel::ItemMapper::removeItemUrl(Item *item)
 {
-	Q_UNUSED(item)
+	if (!item)
+	{
+		return;
+	}
+
+	switch (item->data(TypeRole).toInt())
+	{
+		case EntryType:
+		{
+			const QUrl url(Utils::normalizeUrl(item->data(UrlRole).toUrl()));
+
+			if (!url.isEmpty() && m_urls.contains(url))
+			{
+				m_urls[url].removeAll(item);
+
+				if (m_urls[url].isEmpty())
+				{
+					m_urls.remove(url);
+				}
+			}
+		}
+
+		break;
+		case FolderType:
+			for (int i = 0; i < item->rowCount(); ++i)
+			{
+				removeItemUrl(item->getChild(i));
+			}
+
+			break;
+		default:
+			break;
+	}
 }
 
 ItemModel::Item* ItemModel::ItemMapper::getItem(quint64 identifier) const
