@@ -195,21 +195,21 @@ void ItemModel::ItemMapper::removeItemUrl(Item *item)
 	switch (item->data(TypeRole).toInt())
 	{
 		case EntryType:
-		{
-			const QUrl url(Utils::normalizeUrl(item->data(UrlRole).toUrl()));
-
-			if (!url.isEmpty() && m_urls.contains(url))
 			{
-				m_urls[url].removeAll(item);
+				const QUrl url(Utils::normalizeUrl(item->data(UrlRole).toUrl()));
 
-				if (m_urls[url].isEmpty())
+				if (!url.isEmpty() && m_urls.contains(url))
 				{
-					m_urls.remove(url);
+					m_urls[url].removeAll(item);
+
+					if (m_urls[url].isEmpty())
+					{
+						m_urls.remove(url);
+					}
 				}
 			}
-		}
 
-		break;
+			break;
 		case FolderType:
 			for (int i = 0; i < item->rowCount(); ++i)
 			{
