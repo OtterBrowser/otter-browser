@@ -232,11 +232,22 @@ ItemModel::Item* ItemModel::ItemMapper::getItem(quint64 identifier) const
 	return nullptr;
 }
 
-QVector<ItemModel::Item *> ItemModel::ItemMapper::getItems(const QUrl &url) const
+QVector<ItemModel::Item*> ItemModel::ItemMapper::getItems(const QUrl &url) const
 {
-	Q_UNUSED(url)
+	const QUrl normalizedUrl(Utils::normalizeUrl(url));
+	QVector<ItemModel::Item*> items;
 
-	return {};
+	if (m_urls.contains(url))
+	{
+		items = m_urls[url];
+	}
+
+	if (url != normalizedUrl && m_urls.contains(normalizedUrl))
+	{
+		items.append(m_urls[normalizedUrl]);
+	}
+
+	return items;
 }
 
 ItemModel::ItemModel(QObject *parent) : QStandardItemModel(parent),
