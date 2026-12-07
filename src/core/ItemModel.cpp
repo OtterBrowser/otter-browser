@@ -128,12 +128,12 @@ void ItemModel::ItemMapper::itemAdded(Item *item)
 
 void ItemModel::ItemMapper::itemTrashed(Item *item)
 {
-	Q_UNUSED(item)
+	removeItemUrl(item);
 }
 
 void ItemModel::ItemMapper::itemRestored(Item *item)
 {
-	Q_UNUSED(item)
+	addItemUrl(item);
 }
 
 void ItemModel::ItemMapper::itemRemoved(Item *item)
