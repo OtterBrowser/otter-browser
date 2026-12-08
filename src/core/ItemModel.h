@@ -59,7 +59,7 @@ public:
 
 		Item* getChild(int index) const;
 		bool isFolder() const;
-		bool isAncestorOf(QStandardItem *child) const;
+		bool isAncestorOf(Item *child) const;
 
 	protected:
 		void setup(ItemModel::ItemType type);

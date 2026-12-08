@@ -89,7 +89,7 @@ bool ItemModel::Item::isFolder() const
 	return false;
 }
 
-bool ItemModel::Item::isAncestorOf(QStandardItem *child) const
+bool ItemModel::Item::isAncestorOf(Item *child) const
 {
 	if (child == nullptr || child == this)
 	{
