@@ -533,7 +533,7 @@ void AdvancedPreferencesPage::addProxy(QAction *action)
 
 				if (result)
 				{
-					QStandardItem *item(new QStandardItem(title.isEmpty() ? tr("(Untitled)") : title));
+					ItemModel::Item *item(new ItemModel::Item(title.isEmpty() ? tr("(Untitled)") : title));
 					item->setData(item->data(Qt::DisplayRole), Qt::ToolTipRole);
 					item->setData(Utils::createIdentifier({}, QVariant(model->getAllData(ProxiesModel::IdentifierRole, 0)).toStringList()), ProxiesModel::IdentifierRole);
 
@@ -558,7 +558,7 @@ void AdvancedPreferencesPage::addProxy(QAction *action)
 
 					m_proxies[proxy.identifier] = proxy;
 
-					QStandardItem *item(new QStandardItem(proxy.title.isEmpty() ? tr("(Untitled)") : proxy.title));
+					ItemModel::Item *item(new ItemModel::Item(proxy.title.isEmpty() ? tr("(Untitled)") : proxy.title));
 					item->setCheckable(true);
 					item->setData(item->data(Qt::DisplayRole), Qt::ToolTipRole);
 					item->setData(proxy.identifier, ProxiesModel::IdentifierRole);
@@ -569,7 +569,7 @@ void AdvancedPreferencesPage::addProxy(QAction *action)
 
 			break;
 		case ItemModel::SeparatorType:
-			model->insertRow(new QStandardItem(), parent, row, ItemModel::SeparatorType);
+			model->insertRow(new ItemModel::Item(), parent, row, ItemModel::SeparatorType);
 
 			break;
 		default:
