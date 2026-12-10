@@ -66,16 +66,16 @@ ProxiesModel::ProxiesModel(const QString &selectedProxy, bool isEditor, QObject 
 		setExclusive(true);
 	}
 
-	populateProxies(NetworkManagerFactory::getProxies(), invisibleRootItem(), selectedProxy);
+	populateProxies(NetworkManagerFactory::getProxies(), nullptr, selectedProxy);
 }
 
-void ProxiesModel::populateProxies(const QStringList &proxies, QStandardItem *parent, const QString &selectedProxy)
+void ProxiesModel::populateProxies(const QStringList &proxies, ItemModel::Item *parent, const QString &selectedProxy)
 {
 	for (const QString &identifier: proxies)
 	{
 		const ProxyDefinition proxy(identifier.isEmpty() ? ProxyDefinition() : NetworkManagerFactory::getProxy(identifier));
 		ItemType type(EntryType);
-		QStandardItem *item(new QStandardItem(proxy.isValid() ? proxy.getTitle() : QString()));
+		ItemModel::Item *item(new ItemModel::Item(proxy.isValid() ? proxy.getTitle() : QString()));
 		item->setData(item->data(Qt::DisplayRole), Qt::ToolTipRole);
 
 		if (m_isEditor)
@@ -137,21 +137,21 @@ UserAgentsModel::UserAgentsModel(const QString &selectedUserAgent, bool isEditor
 		setExclusive(true);
 	}
 
-	populateUserAgents(NetworkManagerFactory::getUserAgents(), invisibleRootItem(), selectedUserAgent);
+	populateUserAgents(NetworkManagerFactory::getUserAgents(), nullptr, selectedUserAgent);
 }
 
-void UserAgentsModel::populateUserAgents(const QStringList &userAgents, QStandardItem *parent, const QString &selectedUserAgent)
+void UserAgentsModel::populateUserAgents(const QStringList &userAgents, ItemModel::Item *parent, const QString &selectedUserAgent)
 {
 	for (const QString &identifier: userAgents)
 	{
 		const UserAgentDefinition userAgent(identifier.isEmpty() ? UserAgentDefinition() : NetworkManagerFactory::getUserAgent(identifier));
 		ItemType type(EntryType);
-		QList<QStandardItem*> items({new QStandardItem(userAgent.isValid() ? userAgent.getTitle() : QString())});
+		QList<ItemModel::Item*> items({new ItemModel::Item(userAgent.isValid() ? userAgent.getTitle() : QString())});
 		items[0]->setData(items[0]->data(Qt::DisplayRole), Qt::ToolTipRole);
 
 		if (m_isEditor)
 		{
-			items.append(new QStandardItem(userAgent.value));
+			items.append(new ItemModel::Item(userAgent.value));
 			items[0]->setFlags(items[0]->flags() | Qt::ItemIsDragEnabled);
 			items[1]->setData(items[1]->data(Qt::DisplayRole), Qt::ToolTipRole);
 			items[1]->setFlags(items[1]->flags() | Qt::ItemIsDragEnabled);

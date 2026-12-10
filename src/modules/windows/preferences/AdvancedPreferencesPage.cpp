@@ -359,7 +359,7 @@ void AdvancedPreferencesPage::addUserAgent(QAction *action)
 
 				if (result)
 				{
-					QList<QStandardItem*> items({new QStandardItem(title.isEmpty() ? tr("(Untitled)") : title), new QStandardItem()});
+					QList<ItemModel::Item*> items({new ItemModel::Item(title.isEmpty() ? tr("(Untitled)") : title), new ItemModel::Item()});
 					items[0]->setData(items[0]->data(Qt::DisplayRole), Qt::ToolTipRole);
 					items[0]->setData(Utils::createIdentifier({}, QVariant(model->getAllData(UserAgentsModel::IdentifierRole, 0)).toStringList()), UserAgentsModel::IdentifierRole);
 
@@ -383,7 +383,7 @@ void AdvancedPreferencesPage::addUserAgent(QAction *action)
 					userAgent = dialog.getUserAgent();
 					userAgent.identifier = Utils::createIdentifier({}, QVariant(model->getAllData(UserAgentsModel::IdentifierRole, 0)).toStringList());
 
-					QList<QStandardItem*> items({new QStandardItem(userAgent.title.isEmpty() ? tr("(Untitled)") : userAgent.title), new QStandardItem(userAgent.value)});
+					QList<ItemModel::Item*> items({new ItemModel::Item(userAgent.title.isEmpty() ? tr("(Untitled)") : userAgent.title), new ItemModel::Item(userAgent.value)});
 					items[0]->setCheckable(true);
 					items[0]->setData(items[0]->data(Qt::DisplayRole), Qt::ToolTipRole);
 					items[0]->setData(userAgent.identifier, UserAgentsModel::IdentifierRole);
@@ -395,7 +395,7 @@ void AdvancedPreferencesPage::addUserAgent(QAction *action)
 
 			break;
 		case ItemModel::SeparatorType:
-			model->insertRow({new QStandardItem(), new QStandardItem()}, parent, row, ItemModel::SeparatorType);
+			model->insertRow({new ItemModel::Item(), new ItemModel::Item()}, parent, row, ItemModel::SeparatorType);
 
 			break;
 		default:

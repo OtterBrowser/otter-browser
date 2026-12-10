@@ -285,11 +285,11 @@ void ItemModel::resetCheckState(const QModelIndex &parent)
 	}
 }
 
-void ItemModel::insertRow(QStandardItem *item, QStandardItem *parent, int row, ItemType type)
+void ItemModel::insertRow(Item *item, QStandardItem *parent, int row, ItemType type)
 {
 	if (!item)
 	{
-		item = new QStandardItem();
+		item = new Item();
 	}
 
 	if (!parent)
@@ -309,25 +309,30 @@ void ItemModel::insertRow(QStandardItem *item, QStandardItem *parent, int row, I
 	}
 }
 
-void ItemModel::insertRow(const QList<QStandardItem*> &items, QStandardItem *parent, int row, ItemType type)
+void ItemModel::insertRow(const QList<Item*> &items, QStandardItem *parent, int row, ItemType type)
 {
 	if (!parent)
 	{
 		parent = invisibleRootItem();
 	}
 
-	for (QStandardItem *item: items)
+	QList<QStandardItem*> list;
+	list.reserve(items.count());
+
+	for (Item *item: items)
 	{
 		setupItem(item, type);
+
+		list.append(item);
 	}
 
 	if (row >= 0)
 	{
-		parent->insertRow(row, items);
+		parent->insertRow(row, list);
 	}
 	else
 	{
-		parent->appendRow(items);
+		parent->appendRow(list);
 	}
 }
 

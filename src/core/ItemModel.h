@@ -90,8 +90,8 @@ public:
 
 	explicit ItemModel(QObject *parent = nullptr);
 
-	void insertRow(QStandardItem *item = nullptr, QStandardItem *parent = nullptr, int row = -1, ItemType type = EntryType);
-	void insertRow(const QList<QStandardItem*> &items, QStandardItem *parent = nullptr, int row = -1, ItemType type = EntryType);
+	void insertRow(Item *item = nullptr, QStandardItem *parent = nullptr, int row = -1, ItemType type = EntryType);
+	void insertRow(const QList<Item*> &items, QStandardItem *parent = nullptr, int row = -1, ItemType type = EntryType);
 	void setExclusive(bool isExclusive);
 	QMimeData* mimeData(const QModelIndexList &indexes) const override;
 	QVariant data(const QModelIndex &index, int role) const override;

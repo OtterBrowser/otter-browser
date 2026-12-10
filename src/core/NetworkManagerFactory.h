@@ -147,7 +147,7 @@ public:
 	explicit ProxiesModel(const QString &selectedProxy, bool isEditor, QObject *parent = nullptr);
 
 protected:
-	void populateProxies(const QStringList &proxies, QStandardItem *parent, const QString &selectedProxy);
+	void populateProxies(const QStringList &proxies, ItemModel::Item *parent, const QString &selectedProxy);
 
 private:
 	bool m_isEditor;
@@ -166,7 +166,7 @@ public:
 	explicit UserAgentsModel(const QString &selectedUserAgent, bool isEditor, QObject *parent = nullptr);
 
 protected:
-	void populateUserAgents(const QStringList &userAgents, QStandardItem *parent, const QString &selectedUserAgent);
+	void populateUserAgents(const QStringList &userAgents, ItemModel::Item *parent, const QString &selectedUserAgent);
 
 private:
 	bool m_isEditor;
