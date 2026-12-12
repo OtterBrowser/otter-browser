@@ -336,9 +336,17 @@ void ItemModel::insertRow(const QList<Item*> &items, QStandardItem *parent, int 
 	}
 }
 
-void ItemModel::insertSeparator(QStandardItem *parent, int row)
+void ItemModel::insertSeparator(QStandardItem *parent, int row, int count)
 {
-	insertRow(new Item(), parent, row, SeparatorType);
+	QList<Item*> items;
+	items.reserve(count);
+
+	for (int i = 0; i < count; ++i)
+	{
+		items.append(new Item());
+	}
+
+	insertRow(items, parent, row, SeparatorType);
 }
 
 void ItemModel::setMapper(ItemMapper *mapper)
