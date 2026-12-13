@@ -395,7 +395,7 @@ void AdvancedPreferencesPage::addUserAgent(QAction *action)
 
 			break;
 		case ItemModel::SeparatorType:
-			model->insertRow({new ItemModel::Item(), new ItemModel::Item()}, parent, row, ItemModel::SeparatorType);
+			model->insertSeparator(parent, row, 2);
 
 			break;
 		default:
@@ -569,7 +569,7 @@ void AdvancedPreferencesPage::addProxy(QAction *action)
 
 			break;
 		case ItemModel::SeparatorType:
-			model->insertRow(new ItemModel::Item(), parent, row, ItemModel::SeparatorType);
+			model->insertSeparator(parent, row);
 
 			break;
 		default:
