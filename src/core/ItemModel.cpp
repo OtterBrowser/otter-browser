@@ -307,6 +307,11 @@ void ItemModel::insertRow(Item *item, QStandardItem *parent, int row, ItemType t
 	{
 		parent->appendRow(item);
 	}
+
+	if (m_mapper && type == EntryType)
+	{
+		m_mapper->itemAdded(item);
+	}
 }
 
 void ItemModel::insertRow(const QList<Item*> &items, QStandardItem *parent, int row, ItemType type)
@@ -333,6 +338,11 @@ void ItemModel::insertRow(const QList<Item*> &items, QStandardItem *parent, int 
 	else
 	{
 		parent->appendRow(list);
+	}
+
+	if (m_mapper && type == EntryType && items.count() > 0)
+	{
+		m_mapper->itemAdded(items[0]);
 	}
 }
 
