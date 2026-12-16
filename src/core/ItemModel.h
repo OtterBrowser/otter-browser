@@ -47,6 +47,7 @@ public:
 		DescriptionRole = Qt::ToolTipRole,
 		TypeRole = Qt::UserRole,
 		IdentifierRole,
+		TranslationContextRole,
 		UserRole
 	};
 
