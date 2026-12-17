@@ -59,6 +59,7 @@ public:
 		explicit Item(const QIcon &icon, const QString &title, ItemModel::ItemType type = EntryType);
 
 		Item* getChild(int index) const;
+		QVariant data(int role) const override;
 		bool isFolder() const;
 		bool isAncestorOf(Item *child) const;
 

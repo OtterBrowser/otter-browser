@@ -20,6 +20,7 @@
 #include "ItemModel.h"
 #include "Utils.h"
 
+#include <QtCore/QCoreApplication>
 #include <QtCore/QMimeData>
 
 namespace Otter
@@ -38,6 +39,21 @@ ItemModel::Item::Item(const QString &title, ItemModel::ItemType type) : QStandar
 ItemModel::Item::Item(const QIcon &icon, const QString &title, ItemModel::ItemType type) : QStandardItem(icon, title)
 {
 	setup(type);
+}
+
+QVariant ItemModel::Item::data(int role) const
+{
+	if (role == TitleRole || role == DescriptionRole)
+	{
+		const QString context(data(TranslationContextRole).toString());
+
+		if (!context.isEmpty())
+		{
+			return QCoreApplication::translate(context.toUtf8().constData(), QStandardItem::data(role).toString().toUtf8().constData());
+		}
+	}
+
+	return QStandardItem::data(role);
 }
 
 void ItemModel::Item::setup(ItemModel::ItemType type)
