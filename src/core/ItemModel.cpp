@@ -26,7 +26,7 @@
 namespace Otter
 {
 
-ItemModel::Item::Item(ItemModel::ItemType type)
+ItemModel::Item::Item(ItemModel::ItemType type) : QStandardItem()
 {
 	setup(type);
 }
