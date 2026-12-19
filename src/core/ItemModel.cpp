@@ -564,8 +564,8 @@ TrashableItemModel::TrashableItemModel(QObject *parent) : ItemModel(parent),
 	m_rootItem(new Item(RootType)),
 	m_trashItem(new Item(TrashType))
 {
-	appendRow(m_rootItem);
-	appendRow(m_trashItem);
+	insertRow(m_rootItem);
+	insertRow(m_trashItem);
 }
 
 ItemModel::Item* TrashableItemModel::getRootItem() const
