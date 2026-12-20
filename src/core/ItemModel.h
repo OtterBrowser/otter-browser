@@ -126,6 +126,8 @@ class TrashableItemModel : public ItemModel
 public:
 	explicit TrashableItemModel(QObject *parent = nullptr);
 
+	void trashItem(Item *item);
+	void restoreItem(Item *item);
 	Item* getRootItem() const;
 	Item* getTrashItem() const;
 

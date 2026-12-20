@@ -568,6 +568,16 @@ TrashableItemModel::TrashableItemModel(QObject *parent) : ItemModel(parent),
 	insertRow(m_trashItem);
 }
 
+void TrashableItemModel::trashItem(Item *item)
+{
+	Q_UNUSED(item)
+}
+
+void TrashableItemModel::restoreItem(Item *item)
+{
+	Q_UNUSED(item)
+}
+
 ItemModel::Item* TrashableItemModel::getRootItem() const
 {
 	return m_rootItem;
