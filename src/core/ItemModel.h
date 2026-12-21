@@ -131,6 +131,13 @@ public:
 	Item* getRootItem() const;
 	Item* getTrashItem() const;
 
+protected:
+	struct ItemLocation final
+	{
+		QModelIndex parent;
+		int row = -1;
+	};
+
 private:
 	Item *m_rootItem;
 	Item *m_trashItem;
