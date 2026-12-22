@@ -48,6 +48,7 @@ public:
 		TypeRole = Qt::UserRole,
 		IdentifierRole,
 		TranslationContextRole,
+		IsTrashedRole,
 		UserRole
 	};
 
