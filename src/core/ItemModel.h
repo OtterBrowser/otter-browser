@@ -61,6 +61,7 @@ public:
 
 		Item* getChild(int index) const;
 		QVariant data(int role) const override;
+		ItemModel::ItemType getType() const;
 		bool isFolder() const;
 		bool isAncestorOf(Item *child) const;
 

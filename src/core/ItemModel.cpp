@@ -41,21 +41,6 @@ ItemModel::Item::Item(const QIcon &icon, const QString &title, ItemModel::ItemTy
 	setup(type);
 }
 
-QVariant ItemModel::Item::data(int role) const
-{
-	if (role == TitleRole || role == DescriptionRole)
-	{
-		const QString context(data(TranslationContextRole).toString());
-
-		if (!context.isEmpty())
-		{
-			return QCoreApplication::translate(context.toUtf8().constData(), QStandardItem::data(role).toString().toUtf8().constData());
-		}
-	}
-
-	return QStandardItem::data(role);
-}
-
 void ItemModel::Item::setup(ItemModel::ItemType type)
 {
 	setData(type, TypeRole);
@@ -88,6 +73,26 @@ void ItemModel::Item::setup(ItemModel::ItemType type)
 ItemModel::Item* ItemModel::Item::getChild(int index) const
 {
 	return static_cast<Item*>(child(index, 0));
+}
+
+QVariant ItemModel::Item::data(int role) const
+{
+	if (role == TitleRole || role == DescriptionRole)
+	{
+		const QString context(data(TranslationContextRole).toString());
+
+		if (!context.isEmpty())
+		{
+			return QCoreApplication::translate(context.toUtf8().constData(), QStandardItem::data(role).toString().toUtf8().constData());
+		}
+	}
+
+	return QStandardItem::data(role);
+}
+
+ItemModel::ItemType ItemModel::Item::getType() const
+{
+	return static_cast<ItemModel::ItemType>(QStandardItem::data(TypeRole).toInt());
 }
 
 bool ItemModel::Item::isFolder() const
