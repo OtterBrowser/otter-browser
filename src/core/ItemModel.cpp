@@ -70,6 +70,11 @@ void ItemModel::Item::setup(ItemModel::ItemType type)
 	}
 }
 
+ItemModel::Item *ItemModel::Item::getParent() const
+{
+	return static_cast<Item*>(parent());
+}
+
 ItemModel::Item* ItemModel::Item::getChild(int index) const
 {
 	return static_cast<Item*>(child(index, 0));

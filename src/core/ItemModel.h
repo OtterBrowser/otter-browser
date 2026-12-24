@@ -59,6 +59,7 @@ public:
 		explicit Item(const QString &title, ItemModel::ItemType type = EntryType);
 		explicit Item(const QIcon &icon, const QString &title, ItemModel::ItemType type = EntryType);
 
+		Item* getParent() const;
 		Item* getChild(int index) const;
 		QVariant data(int role) const override;
 		ItemModel::ItemType getType() const;
