@@ -87,6 +87,7 @@ public:
 		void removeItemUrl(Item *item);
 
 		friend class ItemModel;
+		friend class TrashableItemModel;
 
 	private:
 		QHash<QUrl, QVector<Item*> > m_urls;
@@ -144,6 +145,7 @@ protected:
 private:
 	Item *m_rootItem;
 	Item *m_trashItem;
+	QHash<Item*, ItemLocation> m_originalLocations;
 };
 
 }

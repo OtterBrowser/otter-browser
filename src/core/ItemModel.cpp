@@ -580,7 +580,38 @@ TrashableItemModel::TrashableItemModel(QObject *parent) : ItemModel(parent),
 
 void TrashableItemModel::trashItem(Item *item)
 {
-	Q_UNUSED(item)
+	if (!item || !m_trashItem)
+	{
+		return;
+	}
+
+	const ItemType type(item->getType());
+
+	if (type == RootType || type == TrashType)
+	{
+		return;
+	}
+
+	if (type == SeparatorType || item->data(IsTrashedRole).toBool())
+	{
+		item->parent()->removeRow(item->row());
+
+		return;
+	}
+
+	ItemLocation location;
+	location.parent = item->parent()->index();
+	location.row = item->row();
+
+	m_originalLocations[item] = location;
+
+	m_trashItem->appendRow(item->parent()->takeRow(item->row()));
+	m_trashItem->setEnabled(true);
+
+	if (hasMapper())
+	{
+		getMapper()->itemRemoved(item);
+	}
 }
 
 void TrashableItemModel::restoreItem(Item *item)
