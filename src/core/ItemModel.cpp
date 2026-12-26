@@ -385,6 +385,21 @@ void ItemModel::insertSeparator(QStandardItem *parent, int row, int count)
 	insertRow(items, parent, row, SeparatorType);
 }
 
+void ItemModel::removeItem(Item *item)
+{
+	if (!item)
+	{
+		return;
+	}
+
+	if (m_mapper)
+	{
+		m_mapper->itemRemoved(item);
+	}
+
+	item->parent()->removeRow(item->row());
+}
+
 void ItemModel::setMapper(ItemMapper *mapper)
 {
 	m_mapper = mapper;

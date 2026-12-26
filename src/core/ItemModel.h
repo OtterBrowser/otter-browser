@@ -99,6 +99,7 @@ public:
 	virtual void insertRow(Item *item = nullptr, QStandardItem *parent = nullptr, int row = -1, ItemType type = EntryType);
 	virtual void insertRow(const QList<Item*> &items, QStandardItem *parent = nullptr, int row = -1, ItemType type = EntryType);
 	void insertSeparator(QStandardItem *parent = nullptr, int row = -1, int count = 1);
+	virtual void removeItem(Item *item);
 	void setExclusive(bool isExclusive);
 	QMimeData* mimeData(const QModelIndexList &indexes) const override;
 	QVariant data(const QModelIndex &index, int role) const override;
