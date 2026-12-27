@@ -137,7 +137,8 @@ bool ItemModel::Item::isAncestorOf(Item *child) const
 	return false;
 }
 
-ItemModel::ItemMapper::ItemMapper(ItemModel *parent) : QObject(parent)
+ItemModel::ItemMapper::ItemMapper(ItemModel *parent) : QObject(parent),
+	m_model(parent)
 {
 }
 
@@ -246,6 +247,20 @@ void ItemModel::ItemMapper::removeItemUrl(Item *item)
 		default:
 			break;
 	}
+}
+
+ItemModel::Item* ItemModel::ItemMapper::getItem(const QModelIndex &index) const
+{
+	Item *item(static_cast<Item*>(m_model->itemFromIndex(index)));
+
+	if (item)
+	{
+		return item;
+	}
+
+	const QVariant data(index.data(IdentifierRole));
+
+	return (data.isValid() ? getItem(data.toULongLong()) : nullptr);
 }
 
 ItemModel::Item* ItemModel::ItemMapper::getItem(quint64 identifier) const

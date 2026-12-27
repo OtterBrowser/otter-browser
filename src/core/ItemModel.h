@@ -75,6 +75,7 @@ public:
 	public:
 		explicit ItemMapper(ItemModel *parent);
 
+		Item* getItem(const QModelIndex &index) const;
 		Item* getItem(quint64 identifier) const;
 		QVector<Item*> getItems(const QUrl &url) const;
 
@@ -90,6 +91,7 @@ public:
 		friend class TrashableItemModel;
 
 	private:
+		ItemModel *m_model;
 		QHash<QUrl, QVector<Item*> > m_urls;
 		QMap<quint64, Item*> m_identifiers;
 	};
