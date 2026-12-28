@@ -649,6 +649,17 @@ void TrashableItemModel::restoreItem(Item *item)
 	Q_UNUSED(item)
 }
 
+void TrashableItemModel::emptyTrash()
+{
+	if (m_trashItem->hasChildren())
+	{
+		m_trashItem->removeRows(0, m_trashItem->rowCount());
+		m_trashItem->setEnabled(false);
+
+		m_originalLocations.clear();
+	}
+}
+
 ItemModel::Item* TrashableItemModel::getRootItem() const
 {
 	return m_rootItem;

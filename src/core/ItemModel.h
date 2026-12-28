@@ -138,6 +138,9 @@ public:
 	Item* getRootItem() const;
 	Item* getTrashItem() const;
 
+public slots:
+	void emptyTrash();
+
 protected:
 	struct ItemLocation final
 	{
