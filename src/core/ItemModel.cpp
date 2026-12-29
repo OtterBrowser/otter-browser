@@ -630,7 +630,7 @@ void TrashableItemModel::trashItem(Item *item)
 	}
 
 	ItemLocation location;
-	location.parent = item->parent()->index();
+	location.parent = item->data(IdentifierRole).toULongLong();
 	location.row = item->row();
 
 	m_originalLocations[item] = location;

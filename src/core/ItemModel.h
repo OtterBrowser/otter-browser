@@ -144,7 +144,7 @@ public slots:
 protected:
 	struct ItemLocation final
 	{
-		QModelIndex parent;
+		quint64 parent = 0;
 		int row = -1;
 	};
 
