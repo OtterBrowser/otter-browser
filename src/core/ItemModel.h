@@ -124,6 +124,9 @@ private:
 	ItemMapper *m_mapper;
 	bool m_isExclusive;
 	bool m_isIgnoringCheckStateReset;
+
+signals:
+	void modelModified();
 };
 
 class TrashableItemModel : public ItemModel

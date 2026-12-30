@@ -296,6 +296,10 @@ ItemModel::ItemModel(QObject *parent) : QStandardItemModel(parent),
 	m_isExclusive(false),
 	m_isIgnoringCheckStateReset(true)
 {
+	connect(this, &ItemModel::itemChanged, this, &ItemModel::modelModified);
+	connect(this, &ItemModel::rowsInserted, this, &ItemModel::modelModified);
+	connect(this, &ItemModel::rowsRemoved, this, &ItemModel::modelModified);
+	connect(this, &ItemModel::rowsMoved, this, &ItemModel::modelModified);
 }
 
 void ItemModel::setupItem(QStandardItem *item, ItemType type)
@@ -353,6 +357,8 @@ void ItemModel::insertRow(Item *item, QStandardItem *parent, int row, ItemType t
 	{
 		m_mapper->itemAdded(item);
 	}
+
+	emit modelModified();
 }
 
 void ItemModel::insertRow(const QList<Item*> &items, QStandardItem *parent, int row, ItemType type)
@@ -385,6 +391,8 @@ void ItemModel::insertRow(const QList<Item*> &items, QStandardItem *parent, int 
 	{
 		m_mapper->itemAdded(items[0]);
 	}
+
+	emit modelModified();
 }
 
 void ItemModel::insertSeparator(QStandardItem *parent, int row, int count)
@@ -413,6 +421,8 @@ void ItemModel::removeItem(Item *item)
 	}
 
 	item->parent()->removeRow(item->row());
+
+	emit modelModified();
 }
 
 void ItemModel::setMapper(ItemMapper *mapper)
@@ -597,6 +607,8 @@ bool ItemModel::setData(const QModelIndex &index, const QVariant &value, int rol
 		}
 	}
 
+	emit modelModified();
+
 	return QStandardItemModel::setData(index, value, role);
 }
 
@@ -642,6 +654,8 @@ void TrashableItemModel::trashItem(Item *item)
 	{
 		getMapper()->itemRemoved(item);
 	}
+
+	emit modelModified();
 }
 
 void TrashableItemModel::restoreItem(Item *item)
@@ -657,6 +671,8 @@ void TrashableItemModel::emptyTrash()
 		m_trashItem->setEnabled(false);
 
 		m_originalLocations.clear();
+
+		emit modelModified();
 	}
 }
 
