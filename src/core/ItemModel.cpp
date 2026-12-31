@@ -660,7 +660,34 @@ void TrashableItemModel::trashItem(Item *item)
 
 void TrashableItemModel::restoreItem(Item *item)
 {
-	Q_UNUSED(item)
+	if (!item || !m_rootItem || !m_trashItem || !hasMapper())
+	{
+		return;
+	}
+
+	Item *parentItem(m_originalLocations.contains(item) ? getMapper()->getItem(m_originalLocations[item].parent) : m_rootItem);
+
+	if (!parentItem || parentItem->getType() != FolderType)
+	{
+		parentItem = m_rootItem;
+	}
+
+	if (m_originalLocations.contains(item))
+	{
+		parentItem->insertRow(m_originalLocations[item].row, item->parent()->takeRow(item->row()));
+
+		m_originalLocations.remove(item);
+	}
+	else
+	{
+		parentItem->appendRow(item->parent()->takeRow(item->row()));
+	}
+
+	getMapper()->itemRestored(item);
+
+	m_trashItem->setEnabled(m_trashItem->hasChildren());
+
+	emit modelModified();
 }
 
 void TrashableItemModel::emptyTrash()
