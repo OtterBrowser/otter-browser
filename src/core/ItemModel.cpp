@@ -1,6 +1,6 @@
 /**************************************************************************
 * Otter Browser: Web browser controlled by the user, not vice-versa.
-* Copyright (C) 2017 - 2026 Michal Dutkiewicz aka Emdek <michal@emdek.pl>
+* Copyright (C) 2017 - 2027 Michal Dutkiewicz aka Emdek <michal@emdek.pl>
 *
 * This program is free software: you can redistribute it and/or modify
 * it under the terms of the GNU General Public License as published by
@@ -622,7 +622,7 @@ TrashableItemModel::TrashableItemModel(QObject *parent) : ItemModel(parent),
 
 void TrashableItemModel::trashItem(Item *item)
 {
-	if (!item || !m_trashItem)
+	if (!item || !m_trashItem || !hasMapper())
 	{
 		return;
 	}
@@ -650,10 +650,7 @@ void TrashableItemModel::trashItem(Item *item)
 	m_trashItem->appendRow(item->parent()->takeRow(item->row()));
 	m_trashItem->setEnabled(true);
 
-	if (hasMapper())
-	{
-		getMapper()->itemRemoved(item);
-	}
+	getMapper()->itemTrashed(item);
 
 	emit modelModified();
 }
